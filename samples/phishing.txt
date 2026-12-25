@@ -1,0 +1,8 @@
+From: "PayPal" <support@paypa1.com>
+Authentication-Results: mx.example.com; spf=fail; dkim=none; dmarc=fail
+Subject: Urgent! Your account will be blocked
+
+Verify your password within 24 hours:
+http://192.168.4.7/login
+Help: https://www.paypal.com/help
+Verify here: http://paypal-login.xyz/verify

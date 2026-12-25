@@ -1,0 +1,24 @@
+{
+  "suspicious_tlds": [".xyz", ".top", ".click", ".zip"],
+  "url_shorteners": ["bit.ly", "tinyurl.com", "t.co"],
+  "dangerous_extensions": [".exe", ".js", ".vbs", ".bat", ".scr", ".docm"],
+    "weights": {
+    "attachment": 40,
+    "sender": 30,
+    "ip_link": 30,
+    "authentication": 25,
+    "suspicious_domain": 15,
+    "wording": 10
+  },
+  "brands": {
+    "paypal": "paypal.com",
+    "microsoft": "microsoft.com",
+    "google": "google.com"
+  },
+  "wording": {
+    "Urgency": ["urgent", "immediately", "within 24 hours"],
+    "Account threat": ["will be blocked", "suspended"],
+    "Credential request": ["verify your password", "confirm your password"],
+    "Payment request": ["wire transfer", "gift card"]
+  }
+}
