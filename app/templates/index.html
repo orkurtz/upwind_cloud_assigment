@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Email Phishing Detector</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="email_file" accept=".txt,.eml" required>
+        <button type="submit">Scan</button>
+    </form>
+
+    {% if result %}
+        <h2>{{ result.verdict }}</h2>
+        <p>Score: {{ result.score }}/100</p>
+
+        <table>
+            <tr>
+                <th>Indicator</th>
+                <th>Details</th>
+            </tr>
+            {% for name, items in result.findings.items() %}
+                {% for item in items %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ item }}</td>
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
