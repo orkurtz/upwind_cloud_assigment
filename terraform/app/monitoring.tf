@@ -4,6 +4,15 @@ resource "aws_cloudwatch_dashboard" "main" {
   dashboard_body = jsonencode({
     widgets = [
       {
+        type   = "alarm"
+        width  = 24
+        height = 2
+        properties = {
+          title  = "System status"
+          alarms = [aws_cloudwatch_metric_alarm.servers.arn]
+        }
+      },
+      {
         type   = "metric"
         width  = 12
         height = 6
@@ -50,6 +59,17 @@ resource "aws_cloudwatch_dashboard" "main" {
             ["AWS/ApplicationELB", "HealthyHostCount", "TargetGroup", aws_lb_target_group.web.arn_suffix, "LoadBalancer", aws_lb.main.arn_suffix]
           ]
         }
+      },
+      {
+        type   = "log"
+        width  = 24
+        height = 8
+        properties = {
+          title  = "Latest scans"
+          region = "eu-north-1"
+          view   = "table"
+          query  = "SOURCE '/phishing/app' | fields @timestamp, @logStream, @message | filter @message like /scan saved/ | sort @timestamp desc | limit 20"
+        }
       }
     ]
   })
@@ -60,3 +80,20 @@ resource "aws_cloudwatch_log_group" "app" {
   retention_in_days = 7
 }
 
+# alarm when fewer than 2 servers are healthy
+resource "aws_cloudwatch_metric_alarm" "servers" {
+  alarm_name          = "phishing-servers"
+  namespace           = "AWS/ApplicationELB"
+  metric_name         = "HealthyHostCount"
+  statistic           = "Minimum"
+  period              = 60
+  evaluation_periods  = 1
+  comparison_operator = "LessThanThreshold"
+  threshold           = 2
+  treat_missing_data  = "breaching"
+
+  dimensions = {
+    TargetGroup  = aws_lb_target_group.web.arn_suffix
+    LoadBalancer = aws_lb.main.arn_suffix
+  }
+}
