@@ -54,12 +54,12 @@ def find_suspicious_domains(text):
 
 def parse_email(text):
     """Split raw email text into its main parts."""
-    msg = message_from_string(text, policy=policy.default)
+    msg = message_from_string(text.lstrip("\ufeff\r\n"), policy=policy.default)
     sender_name, sender_address = parseaddr(msg.get("From", ""))
     body = ""
     for kind in ("plain", "html"):
         part = msg.get_body(preferencelist=(kind,))
-        if part:
+        if part is not None:
             body += part.get_content() + "\n"
 
     return {
