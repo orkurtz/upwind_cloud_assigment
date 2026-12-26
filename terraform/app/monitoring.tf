@@ -61,6 +61,20 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       },
       {
+        type   = "metric"
+        width  = 12
+        height = 6
+        properties = {
+          title  = "Response time (seconds)"
+          region = "eu-north-1"
+          stat   = "Average"
+          period = 60
+          metrics = [
+            ["AWS/ApplicationELB", "TargetResponseTime", "LoadBalancer", aws_lb.main.arn_suffix]
+          ]
+        }
+      },
+      {
         type   = "log"
         width  = 24
         height = 8
