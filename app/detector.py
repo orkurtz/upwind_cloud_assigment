@@ -56,13 +56,17 @@ def parse_email(text):
     """Split raw email text into its main parts."""
     msg = message_from_string(text, policy=policy.default)
     sender_name, sender_address = parseaddr(msg.get("From", ""))
-    body = msg.get_body(preferencelist=("plain", "html"))
+    body = ""
+    for kind in ("plain", "html"):
+        part = msg.get_body(preferencelist=(kind,))
+        if part:
+            body += part.get_content() + "\n"
 
     return {
         "sender_name": sender_name,
         "sender_address": sender_address,
         "subject": msg.get("Subject", ""),
-        "body": body.get_content() if body else "",
+        "body": body,
         "auth_results": msg.get("Authentication-Results", ""),
         "attachments": [part.get_filename() or "" for part in msg.iter_attachments()],
 
